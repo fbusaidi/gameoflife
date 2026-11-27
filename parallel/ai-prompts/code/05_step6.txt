@@ -1,0 +1,8 @@
+Date: 2026-10-30
+Tool: Microsoft 365 Copilot Chat (University of Bristol account), model shown: GPT-5.6 Sol Think
+Files given: simd_neighbours_arm64.txt
+Prompt: finish the rewrite from go amd64 plan9 asm to go arm64 plan9 asm
+
+
+
+Used for: code used for inlining the countaliveneighbourrows using neon simd <3

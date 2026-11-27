@@ -1,0 +1,10 @@
+Date: 2026-10-23
+Tool: Microsoft 365 Copilot Chat (University of Bristol account), model shown: GPT-5.6 Sol Think
+Files given (Copilot does not accept .go files, so the code was joined into .txt files):
+- distributor.txt: distributor.go
+- gol_test.txt: all test files
+- README.md: the skeleton README
+Prompt:
+can u do step 1 for me? its the single threaded version basically just get it working with the basic game logic. i think theres some channels missing in gol.go that need setting up too
+
+Used for: for Step 1, used as returned 

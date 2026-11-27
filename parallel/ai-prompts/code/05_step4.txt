@@ -1,0 +1,94 @@
+Date: 2026-10-31
+Tool: Microsoft 365 Copilot Chat (University of Bristol account), model shown: GPT-5.6 Sol Think
+Files given: N/A
+#include "textflag.h"
+
+
+TEXT ·countAliveNeighbourRows(SB), NOSPLIT, $0-40
+
+
+	MOVQ upper+0(FP), AX
+	MOVQ middle+8(FP), BX
+	MOVQ lower+16(FP), CX
+	MOVQ output+24(FP), DX
+	MOVQ width+32(FP), R8
+
+
+	MOVQ $1, R9
+
+
+loop:
+	MOVQ    R9, R10
+	ADDQ    $32, R10
+	JGE     rest
+	VMOVDQU -1(AX)(R9*1), Y0
+	VMOVDQU (AX)(R9*1), Y1
+	VMOVDQU 1(AX)(R9*1), Y2
+
+
+	VMOVDQU -1(BX)(R9*1), Y3
+	VMOVDQU 1(BX)(R9*1), Y4
+
+
+	VMOVDQU -1(CX)(R9*1), Y5
+	VMOVDQU (CX)(R9*1), Y6
+	VMOVDQU 1(CX)(R9*1), Y7
+
+
+	VPADDB Y1, Y0, Y0
+	VPADDB Y2, Y0, Y0
+	VPADDB Y3, Y0, Y0
+	VPADDB Y4, Y0, Y0
+	VPADDB Y5, Y0, Y0
+	VPADDB Y6, Y0, Y0
+	VPADDB Y7, Y0, Y0
+
+
+	VMOVDQU Y0, (DX)(R9*1)
+	ADDQ    $32, R9
+	JMP     loop
+
+
+rest:
+	MOVQ $0, R11
+
+
+	MOVQ R9, R10
+	ADDQ $1, R10
+	CMPQ R8, R10
+	JGE  zae
+	ADDQ -1(AX)(R9*1), R11
+	ADDQ (AX)(R9*1), R11
+	ADDQ 1(AX)(R9*1), R11
+
+
+	ADDQ -1(BX)(R9*1), R11
+	ADDQ 1(BX)(R9*1), R11
+
+
+	ADDQ -1(CX)(R9*1), R11
+	ADDQ (CX)(R9*1), R11
+	ADDQ 1(CX)(R9*1), R11
+
+
+	MOVQ R11, (DX)(R9*1)
+	ADDQ $1, R9
+
+
+zae:
+
+
+	VZEROUPPER
+	RET
+
+
+
+
+does this look right so far
+
+------
+give me the rest function with the movblzx
+
+
+
+Used for: double checking simd_neighbours.s was right

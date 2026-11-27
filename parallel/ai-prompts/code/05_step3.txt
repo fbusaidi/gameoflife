@@ -1,0 +1,7 @@
+Date: 2026-10-30
+Tool: Microsoft 365 Copilot Chat (University of Bristol account), model shown: GPT-5.6 Sol Think
+Files given: distributor.txt, io.txt
+Prompt: rewrite this code where alive = 1 and dead = 0 and in io.txt multiply each value by 255 where needed when saving image
+
+
+Used for: Code used to replace code to make simd easier

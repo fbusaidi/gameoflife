@@ -1,0 +1,57 @@
+Date: 2026-10-31
+Tool: Microsoft 365 Copilot Chat (University of Bristol account), model shown: GPT-5.6 Sol Think
+Files given: N/A
+Prompt: <br>
+// worker computes [startY, endY). It only reads world and writes private rows.
+func worker(world [][]uint8, startY, endY, width, height int, results chan<- workerResult, events chan<- Event, turn int) {
+	rows := makeWorld(width, endY-startY)
+	minS := (endY - startY) * width
+	if minS > flipBuf {
+		minS = flipBuf
+	}
+	buf := make([]util.Cell, 0, minS)
+	n := 0
+	mask := make([]uint8, width)
+	for y := startY; y < endY; y++ {
+		uy := (y - 1 + height) % height
+		by := (y + 1) % height
+<br>
+		u := world[uy]
+		m := world[y]
+		b := world[by]
+		row := rows[y-startY]
+		// asm writes the next row into row and old^new into mask, see simd_neighbours.s
+		countAliveNeighbourRows(&u[0], &m[0], &b[0], &row[0], &mask[0], width)
+		for x, flipped := range mask {
+			if flipped != 0 {
+				buf = append(buf, util.Cell{
+					X: x,
+					Y: y,
+				})
+				n++
+			}
+			if n == minS {
+				events <- CellsFlipped{
+					CompletedTurns: turn,
+					Cells:          buf,
+				}
+				buf = make([]util.Cell, 0, minS)
+				n = 0
+			}
+		}
+	}
+	if n > 0 {
+		events <- CellsFlipped{
+			CompletedTurns: turn,
+			Cells:          buf[:n],
+		}
+	}
+<br>
+	results <- workerResult{startY: startY, rows: rows}
+}
+<br>
+move the if n == minS into the if flipped !=0 and also iterate over 8 bits at a time and then only if that slice != 0 then check the sub8
+<br>
+
+
+Used for: code used to replace the flip checking

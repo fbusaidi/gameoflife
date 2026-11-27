@@ -1,0 +1,30 @@
+Date: 2026-10-31
+Tool: Microsoft 365 Copilot Chat (University of Bristol account), model shown: GPT-5.6 Sol Think
+Files given: simd_neighbours_amd64.txt
+Prompt: add a fallback countaliveneighbourrows which uses naive countaliveneighbours when architechtures aren't arm64 or amd64
+
+// output is the row, changemask is []uint8 where 0 is unchanged from previous and 1 is changed
+func countAliveNeighbourRows(upper, middle, lower, output *byte, changemask *byte, width int)
+
+
+func countAliveNeighbours(u, m, b []uint8, x, width int) int {
+	lx, rx := x-1, x+1
+	if lx < 0 {
+		lx = width - 1
+	}
+	if rx == width {
+		rx = 0
+	}
+	sum :=
+		int(u[lx]) + int(u[x]) + int(u[rx]) +
+			int(m[lx]) + int(m[rx]) +
+			int(b[lx]) + int(b[x]) + int(b[rx])
+
+	return sum
+}
+
+
+
+
+
+Used for: Code used to replace original countAliveneighbours as was more expensive

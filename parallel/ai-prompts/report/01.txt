@@ -1,0 +1,7 @@
+Date: 2026-11-18
+Tool: Microsoft 365 Copilot Chat (University of Bristol account)
+Files given:
+measurements.csv for each extension measurement
+Prompt:
+give me matplotlib scripts for all charts that have useful data to infer, i would like average speedup based on worker counts and other useful charts
+Used for: report charts

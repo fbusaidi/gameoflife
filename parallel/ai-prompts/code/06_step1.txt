@@ -1,0 +1,9 @@
+Date: 2026-11-01
+Tool: Microsoft 365 Copilot Chat (University of Bristol account), model shown: GPT-5.6 Sol Think
+Files given (Copilot does not accept .go files, so the code was joined into .txt files):
+- distributor.txt: distributor.go
+- gol.txt: gol.go
+Prompt:
+write gol_bench.go (as a full file i can copy) which benches for different threads (log_2 till gomaxprocs) and different turns, and different sizes (from 64->4096), make sure it only benches gol.run NOT any file io, return mean, std dev, p95, p99, p50
+
+Used for: 

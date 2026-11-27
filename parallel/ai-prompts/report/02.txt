@@ -1,0 +1,7 @@
+Date: 2026-11-18
+Tool: Microsoft 365 Copilot Chat (University of Bristol account)
+Files given:
+- written report with bad prose and references to charts, with other context mashed into one big file (lost to time)
+Prompt:
+using this, rewrite the sections that i put with better prose
+Used for: making the report more stylistically correct as on a time crunch (note this chat was long so its hard to record all subsequent prompts, a lot of back and forth and a bit of model switching/manual rewriting)

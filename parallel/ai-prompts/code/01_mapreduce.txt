@@ -1,0 +1,6 @@
+Date: 2026-11-XX
+Tool: Microsoft 365 Copilot Chat (University of Bristol account)
+Files given: distributor.go as distributor.txt
+Prompt:
+i want you to update this so it buffers the map reduce with 1024 channels, similar to how i already send cellsflipped events
+Used for: updated mapreduce

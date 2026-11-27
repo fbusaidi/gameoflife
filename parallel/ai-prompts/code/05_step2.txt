@@ -1,0 +1,29 @@
+Date: 2026-10-30
+Tool: Microsoft 365 Copilot Chat (University of Bristol account), model shown: GPT-5.6 Sol Think
+Files given: N/A
+Prompt: rewrite this function to pretake the y rows and use u,m,b as upper,middle,bottom to get a quick total sum and divide by 255 to get total neighbours
+
+
+// countAliveNeighbours counts the eight neighbours around a cell.
+// The modulo operations make the world wrap around at every edge.
+func countAliveNeighbours(world [][]uint8, x, y, width, height int) int {
+	aliveNeighbours := 0
+	for yOffset := -1; yOffset <= 1; yOffset++ {
+		neighbourY := (y + yOffset + height) % height
+		for xOffset := -1; xOffset <= 1; xOffset++ {
+			if xOffset == 0 && yOffset == 0 {
+				continue
+			}
+			neighbourX := (x + xOffset + width) % width
+			if world[neighbourY][neighbourX] == 255 {
+				aliveNeighbours++
+			}
+		}
+	}
+	return aliveNeighbours
+}
+
+
+
+
+Used for: Code used to replace original countAliveneighbours as was more expensive

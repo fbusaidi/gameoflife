@@ -1,0 +1,15 @@
+Date: 2026-10-30
+Tool: Microsoft 365 Copilot Chat (University of Bristol account), model shown: GPT-5.6 Sol Think
+Files given: distributor.txt: the Step 2 distributor.go
+
+Prompt:
+Using my existing distributor code, report the number of cells that are still alive every 2 seconds using a ticker. Preserve my current parallel simulation logic and my existing IO handling. Create a ticker goroutine that listens for a ticks and when it occurs, it requests the number of cells alive and the turns using a channel from the distributor. The ticker goroutine shouldn't access world directly. The distributor should use the function getAliveCells(). 
+
+Use the AliveCellsCount event that already exists in event.go: type AliveCellsCount struct {
+	CompletedTurns int
+	CellsCount     int
+} to report the current number of completed turns and the number of alive cells. Don't create a new structure.
+
+Stop the ticker cleanly when the simmulation ends. Don't access world directly but use channels for safe communication. Avoid data races, deadlocks and blocked channel operations. Stop the ticker when the simulation ends. Implement clean shutdown using a done channel and wait for the ticker goroutine to exit before closing c.events. Ensure no goroutine attempts to send an event after c.events has been closed.
+
+Used for: Code returned by copilot was integrated into existing distributor.go after Step 2.

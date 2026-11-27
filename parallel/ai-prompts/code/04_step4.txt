@@ -1,0 +1,7 @@
+Date: 2026-10-30
+Tool: Microsoft 365 Copilot Chat (University of Bristol account), model shown: GPT-5.6 Sol Think
+Files given: distributor.txt: the Step 3 distributor.go
+
+Prompt: Using my existing distributor code and without changing any of the existing code you are going to implement the logic to output the state of the board after all turns have completed as a PGM image. After the simulation has been finished and world contains the final state of the board, send io.writePgmImage() to the command channel in io.go. Follow by sending the exact filename sent to c.ioFilename to filename in the IO function. Create a nested loop and send every pixel value to val in the IO function. Once done notify the user about the completion of output using ImageOutputComplete from event.go by updating CompletedTurns and Filename.
+
+Used for: Code returned by copilot was integrated into existing distributor.go after Step 3.
